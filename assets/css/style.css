@@ -1,0 +1,101 @@
+/* Mobile first: aturan dasar untuk ponsel, lalu diperluas lewat min-width. */
+:root{--red:#cc2229;--maroon:#5a1015;--gold:#d4a64a;--cream:#fbf4e6;--bs-body-font-family:'Nunito Sans',sans-serif}
+body{background:var(--cream);color:#3a1d18;font-size:1rem;overflow-wrap:break-word;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+img{max-width:100%;height:auto}
+h1,h2,h3,.slogan{font-family:'Playfair Display',serif}
+h1{font-size:clamp(1.75rem,1.2rem + 2.8vw,3.25rem)}
+h2{font-size:clamp(1.45rem,1.2rem + 1.2vw,2.25rem)}
+h2,h3{color:var(--maroon)}
+a{color:var(--red)}
+.container{max-width:75rem;padding-inline:clamp(1rem,4vw,2rem)}
+.btn{border-radius:50px;font-weight:700;min-height:2.75rem;display:inline-flex;align-items:center;justify-content:center}
+.form-control,.form-select{min-height:2.75rem;font-size:1rem}
+.btn-gold{background:var(--gold);color:var(--maroon)}
+.btn-gold:hover{background:#e9c374;color:var(--maroon)}
+.btn-red,.btn-red:hover{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--maroon)}
+a[data-wa]{cursor:pointer}
+
+.g-5{--bs-gutter-x:2rem}
+
+/* Navbar */
+.navbar{background:#fff;border-bottom:4px solid var(--gold)}
+.navbar-brand{display:flex;align-items:center;gap:.5rem;font-family:'Playfair Display',serif;color:var(--maroon);line-height:1.15;font-size:1.05rem}
+.navbar-brand img{width:clamp(2.75rem,12vw,3.75rem)}
+.navbar-brand small{display:block;font-family:'Nunito Sans',sans-serif;font-size:.72rem}
+.navbar-toggler{min-width:2.75rem;min-height:2.75rem}
+.navbar-collapse{max-height:calc(100vh - 5rem);overflow-y:auto}
+.navbar .nav-link{color:var(--maroon);font-weight:700;padding-block:.7rem}
+.navbar .nav-link.active{color:var(--red);box-shadow:inset 0 -2px var(--gold)}
+.navbar-collapse>.btn{width:100%;margin-block:.5rem}
+
+/* Hero dan judul halaman */
+.band{background:var(--red);color:#fff;border-bottom:8px double var(--gold)}
+.band h1{font-weight:800}
+.hero .row{text-align:center}
+.logo-hero{width:clamp(7rem,30vw,10.5rem);border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 24px #0004}
+.slogan{font-size:clamp(1.15rem,1rem + .8vw,1.5rem);color:#ffe2a0}
+.hero-actions{display:flex;flex-direction:column;gap:.75rem}
+.collage{position:relative;width:100%;max-width:28.75rem;margin:auto;padding:0 0 12% 12%}
+.collage img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%;border:clamp(4px,1.5vw,8px) solid var(--gold)}
+.collage img+img{position:absolute;width:45%;left:0;bottom:0;border-color:#fff}
+
+/* Katalog: 1 kolom, 2 (>=360px), 3 (>=768px), 4 (>=1200px) */
+.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2rem) clamp(.75rem,2vw,1.5rem)}
+.product{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.product h3{font-size:clamp(1.05rem,.95rem + .5vw,1.4rem)}
+.photo{display:block;width:100%;overflow:hidden;border-radius:50% 50% 14px 14px/30% 30% 14px 14px}
+.arch{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50% 50% 14px 14px/30% 30% 14px 14px;border:4px solid #fff;outline:2px solid var(--gold);outline-offset:-2px}
+.photo .arch{transition:transform .4s}.photo:hover .arch{transform:scale(1.04)}
+.ribbon{display:inline-block;background:var(--maroon);color:#fff;padding:.125rem 1.1rem;font-size:.85rem;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:auto;width:100%}
+.actions .btn{flex:1 1 5rem;max-width:9rem}
+#filters .btn{flex:0 0 auto}
+
+/* Detail, profil, galeri, kontak */
+#detail .arch,section .col-md-5>.arch{max-width:28rem;margin:auto}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.tile{border:0;padding:0;border-radius:14px;overflow:hidden;background:none}
+.tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center}
+#viewer img{max-height:70vh;object-fit:contain}
+.value{border-top:3px solid var(--gold);padding-top:1rem}
+.box{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:clamp(1rem,4vw,1.75rem)}
+#detail>a,a.fs-3{display:inline-block;padding-block:.5rem}
+
+/* Footer */
+footer{background:var(--maroon);color:#fff;border-top:6px solid var(--gold);padding-inline:1rem}
+footer a{color:#ffe2a0}
+footer small{display:block;max-width:60rem;margin:.75rem auto 0}
+
+@media(min-width:360px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:479.98px){.product p:not(.fw-bold):not(.text-muted){font-size:.9rem}.actions{flex-direction:column;align-items:center}.actions .btn{flex:none;width:100%}}
+@media(min-width:576px){.hero-actions{flex-direction:row;justify-content:center}}
+@media(min-width:768px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+}
+@media(min-width:992px){
+  .hero .row{text-align:left}
+  .hero-actions{justify-content:flex-start}
+  .navbar .nav-link{padding-inline:.75rem}
+  .navbar-collapse{max-height:none;overflow:visible}
+  .navbar-collapse>.btn{width:auto;margin:0}
+  .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1200px){
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product-grid.featured{grid-template-columns:repeat(3,minmax(0,1fr));max-width:62rem;margin-inline:auto}
+}
+/* Layar lebar tetapi pendek: hero tidak memenuhi terlalu tinggi. */
+@media(min-width:992px) and (max-height:800px){.hero .container{padding-block:1.5rem!important}.logo-hero{width:7rem}.collage{max-width:24rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Lokasi: vertikal di ponsel dan tablet, berdampingan di desktop */
+.pin{width:1.1em;height:1.1em;flex:none;margin-right:.4rem;vertical-align:-.15em}
+.lokasi{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
+.lokasi-info{padding:clamp(1.25rem,4vw,2.5rem);align-self:center}
+.lokasi-info .btn{max-width:100%}
+.lokasi-peta{display:block;width:100%;height:clamp(16rem,70vw,22rem);border:0;background:var(--cream)}
+@media(min-width:768px){.lokasi-peta{height:26rem}}
+@media(min-width:992px){.lokasi{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.lokasi-peta{height:100%;min-height:24rem}}
