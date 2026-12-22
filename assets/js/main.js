@@ -17,7 +17,7 @@ document.querySelectorAll('[data-lokasi]').forEach(el => el.innerHTML = `<div cl
   <p class="small mt-3 mb-0">Jika peta tidak tampil, buka lewat tombol di atas.</p></div>
   <iframe class="lokasi-peta" src="${LOKASI.peta}" title="Peta lokasi ${LOKASI.nama}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`);
 
-document.body.insertAdjacentHTML('beforeend', `<footer class="py-4 text-center"><b>Sari Nikmat Cookies &amp; Bread</b><br>Produksi kue kering. Terima pesanan roti undangan.<br>WhatsApp <a data-wa="Halo Sari Nikmat.">085888249832</a><address class="my-3">${pin} <b>${LOKASI.nama}</b><br>${TOKO.alamat}</address>${tombolPeta('btn-gold')}<small>Foto adalah contoh, bukan produk asli toko. Daftar produk masih contoh.<br>Kredit foto (dapat terpotong sesuai bingkai): ${PRODUK.filter(p=>p.kredit).map(p=>p.nama+' ('+p.kredit+')').join(', ')}</small></footer>`);
+document.body.insertAdjacentHTML('beforeend', `<footer class="py-4 text-center"><b>Sari Nikmat Cookies &amp; Bread</b><br>Produksi kue kering. Terima pesanan roti undangan.<br>WhatsApp <a data-wa="Halo Sari Nikmat.">085888249832</a><address class="my-3">${pin} <b>${LOKASI.nama}</b><br>${TOKO.alamat}</address>${tombolPeta('btn-gold')}<div class="mt-2"><a href="admin.html">Masuk Admin</a></div><small>Foto adalah contoh, bukan produk asli toko. Daftar produk masih contoh.<br>Kredit foto (dapat terpotong sesuai bingkai): ${PRODUK.filter(p=>p.kredit).map(p=>p.nama+' ('+p.kredit+')').join(', ')}</small></footer>`);
 
 const card = p => `<article class="product">
   <a class="photo mb-3" href="produk.html?id=${p.id}"><img class="arch" src="${p.img}" alt="${p.nama}" loading="lazy"></a>
